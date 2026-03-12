@@ -1,0 +1,40 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-4">
+  <h2 class="mb-4">👑 Admin Panel - All Users</h2>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Admin</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach(user => { %>
+            <tr>
+              <td><%= user._id %></td>
+              <td><%= user.username %></td>
+              <td><%= user.email %></td>
+              <td>
+                <% if (user.admin) { %>
+                  <span class="badge bg-success">Admin</span>
+                <% } else { %>
+                  <span class="badge bg-secondary">User</span>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

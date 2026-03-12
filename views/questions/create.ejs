@@ -1,0 +1,54 @@
+<%- include('../partials/header') %>
+
+<h2>Add Question to Quiz</h2>
+
+<form action="/quizzes/<%= quiz._id %>/question" method="POST">
+  <div class="mb-3">
+    <label>Question Text</label>
+    <input name="text" class="form-control" required />
+  </div>
+
+  <div class="mb-3">
+    <label>Option A</label>
+    <input name="options[]" class="form-control" required />
+  </div>
+
+  <div class="mb-3">
+    <label>Option B</label>
+    <input name="options[]" class="form-control" required />
+  </div>
+
+  <div class="mb-3">
+    <label>Option C</label>
+    <input name="options[]" class="form-control" required />
+  </div>
+
+  <div class="mb-3">
+    <label>Option D</label>
+    <input name="options[]" class="form-control" required />
+  </div>
+
+  <div class="mb-3">
+    <label>Correct Answer</label>
+    <select name="correctAnswerIndex" class="form-select" required>
+      <option value="0">A</option>
+      <option value="1">B</option>
+      <option value="2">C</option>
+      <option value="3">D</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label>Keywords (optional)</label>
+    <input
+      name="keywords"
+      class="form-control"
+      placeholder="capital, animal"
+    />
+  </div>
+
+  <button class="btn btn-success">Add Question</button>
+  <a href="/quizzes/<%= quiz._id %>" class="btn btn-secondary ms-2">Cancel</a>
+</form>
+
+<%- include('../partials/footer') %>

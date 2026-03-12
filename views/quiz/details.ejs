@@ -1,0 +1,114 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-4 mb-5">
+
+  <!-- Header -->
+
+  <div class="mb-4">
+    <h2 class="fw-bold mb-1">📄 Quiz Details</h2>
+    <p class="text-muted mb-0">
+      Thông tin chi tiết và danh sách câu hỏi trong quiz
+    </p>
+  </div>
+
+  <!-- Quiz Info -->
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <h4 class="fw-bold mb-1"><%= quiz.title %></h4>
+          <p class="text-muted mb-2">
+            <%= quiz.description || 'Không có mô tả' %>
+          </p>
+        </div>
+
+```
+    <span class="badge bg-primary fs-6">
+      <%= questions ? questions.length : 0 %> câu hỏi
+    </span>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- Questions -->
+
+  <div class="card shadow-sm">
+    <div class="card-header bg-white fw-semibold">
+      📌 Danh sách câu hỏi
+    </div>
+
+```
+<div class="card-body">
+  <% if (questions && questions.length > 0) { %>
+
+    <ul class="list-group list-group-flush">
+      <% questions.forEach((q, index) => { %>
+        <li class="list-group-item py-4">
+
+          <div class="mb-2">
+            <strong class="fs-6">
+              Q<%= index + 1 %>.
+            </strong>
+            <span class="ms-1"><%= q.text %></span>
+          </div>
+
+          <ul class="list-unstyled ms-4 mb-0">
+            <% if (q.options && q.options.length > 0) { %>
+              <% q.options.forEach((opt, i) => { %>
+
+                <li class="mb-1">
+                  <% if (i === q.correctAnswerIndex) { %>
+                    <span class="text-success fw-semibold">
+                      ✔ <%= String.fromCharCode(65 + i) %>. <%= opt %>
+                    </span>
+                  <% } else { %>
+                    <span class="text-muted">
+                      <%= String.fromCharCode(65 + i) %>. <%= opt %>
+                    </span>
+                  <% } %>
+                </li>
+
+              <% }) %>
+            <% } %>
+          </ul>
+
+        </li>
+      <% }) %>
+    </ul>
+
+  <% } else { %>
+
+    <div class="text-center py-5">
+      <div class="fs-1 mb-3">📭</div>
+      <p class="text-muted mb-0">
+        Quiz này chưa có câu hỏi nào.
+      </p>
+    </div>
+
+  <% } %>
+</div>
+```
+
+  </div>
+
+  <!-- Actions -->
+
+  <div class="mt-4 d-flex gap-2">
+    <a href="/quizzes" class="btn btn-outline-secondary">
+      ⬅ Quay lại
+    </a>
+
+```
+<a href="/quizzes/<%= quiz._id %>/edit" class="btn btn-warning">
+  ✏️ Chỉnh sửa
+</a>
+```
+
+  </div>
+
+</div>
+
+<%- include('../partials/footer') %>

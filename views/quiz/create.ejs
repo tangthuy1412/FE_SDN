@@ -1,0 +1,53 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-5 mb-5" style="max-width: 600px;">
+
+  <!-- Title -->
+  <div class="mb-4">
+    <h2 class="fw-bold mb-1">➕ Tạo Quiz mới</h2>
+    <p class="text-muted mb-0">
+      Nhập thông tin cơ bản cho bộ câu hỏi của bạn
+    </p>
+  </div>
+
+  <!-- Form Card -->
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <form method="POST" action="/quizzes">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Tiêu đề</label>
+          <input
+            name="title"
+            class="form-control"
+            placeholder="Ví dụ: Capital Cities Quiz"
+            required
+          />
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Mô tả</label>
+          <input
+            name="description"
+            class="form-control"
+            placeholder="Mô tả ngắn về quiz (không bắt buộc)"
+          />
+        </div>
+
+        <!-- Actions -->
+        <div class="d-flex justify-content-end gap-2">
+          <a href="/quizzes" class="btn btn-outline-secondary">
+            Hủy
+          </a>
+          <button class="btn btn-success px-4">
+            💾 Lưu Quiz
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+</div>
+
+<%- include('../partials/footer') %>

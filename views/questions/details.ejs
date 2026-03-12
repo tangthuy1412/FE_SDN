@@ -1,0 +1,99 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-4 mb-5">
+
+  <!-- Header -->
+  <div class="mb-4">
+    <h2 class="fw-bold mb-1">📄 Question Details</h2>
+    <p class="text-muted mb-0">
+      Thông tin chi tiết của câu hỏi
+    </p>
+  </div>
+
+  <!-- Question Card -->
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <!-- Question Text -->
+      <div class="mb-4">
+        <h6 class="text-uppercase text-muted fw-semibold mb-2">
+          Question
+        </h6>
+        <p class="fs-5 mb-0">
+          <%= question.text %>
+        </p>
+      </div>
+
+      <hr>
+
+      <!-- Correct Answer -->
+      <div class="mb-4">
+        <h6 class="text-uppercase text-muted fw-semibold mb-2">
+          Correct Answer
+        </h6>
+
+        <% 
+          const idx = Number(question.correctAnswerIndex);
+          const label =
+            idx === 0 ? 'A' :
+            idx === 1 ? 'B' :
+            idx === 2 ? 'C' :
+            idx === 3 ? 'D' :
+            null;
+        %>
+
+        <% if (label) { %>
+          <span class="badge bg-success fs-6">
+            ✔ Option <%= label %>
+          </span>
+        <% } else { %>
+          <span class="badge bg-danger fs-6">
+            ⚠ Invalid answer index
+          </span>
+        <% } %>
+      </div>
+
+      <hr>
+
+      <!-- Keywords -->
+      <div>
+        <h6 class="text-uppercase text-muted fw-semibold mb-2">
+          Keywords
+        </h6>
+
+        <% if (Array.isArray(question.keywords) && question.keywords.length > 0) { %>
+          <% question.keywords.forEach(k => { %>
+            <span class="badge bg-secondary me-1 mb-1">
+              <%= k %>
+            </span>
+          <% }) %>
+        <% } else { %>
+          <p class="text-muted mb-0">
+            Không có keyword
+          </p>
+        <% } %>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="mt-4 d-flex gap-2">
+    <a
+      href="/questions/<%= question._id %>/edit"
+      class="btn btn-warning"
+    >
+      ✏️ Chỉnh sửa
+    </a>
+
+    <a
+      href="/questions"
+      class="btn btn-outline-secondary"
+    >
+      ⬅ Quay lại
+    </a>
+  </div>
+
+</div>
+
+<%- include('../partials/footer') %>
