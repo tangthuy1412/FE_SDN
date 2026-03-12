@@ -1,6 +1,9 @@
 const express = require('express');
 const axios = require('axios');
 const router = express.Router();
+const API_URL = process.env.API_URL || 'https://be-sdn-9yq8.onrender.com';
+const QUIZZES_API = `${API_URL}/quizzes`;
+const QUESTIONS_API = `${API_URL}/questions`;
 
 const API = 'http://localhost:3443/quizzes';
 
@@ -48,7 +51,7 @@ function handleError(err, req, res, fallbackMessage) {
 ============================== */
 router.get('/', async (req, res) => {
   try {
-    const { data } = await axios.get(API);
+    const { data } = await axios.get(QUIZZES_API);
     res.render('quiz/list', { quizzes: data });
   } catch (err) {
     handleError(err, req, res, "Cannot load quizzes");
@@ -67,7 +70,7 @@ router.get('/create', requireLogin, (req, res) => {
 ============================== */
 router.post('/', requireLogin, async (req, res) => {
   try {
-    await axios.post(API, req.body, authHeader(req));
+    await axios.post(QUIZZES_API, req.body, authHeader(req));
     res.redirect('/quizzes');
   } catch (err) {
     handleError(err, req, res, "Create failed");
@@ -80,7 +83,7 @@ router.post('/', requireLogin, async (req, res) => {
 router.get('/:id/edit', requireLogin, async (req, res) => {
   try {
     const { data } = await axios.get(
-      `${API}/${req.params.id}`,
+      `${QUIZZES_API}/${req.params.id}`,
       authHeader(req)
     );
 
@@ -118,7 +121,7 @@ router.get('/:id/edit', requireLogin, async (req, res) => {
 router.put('/:id/edit', requireLogin, async (req, res) => {
   try {
     await axios.put(
-      `${API}/${req.params.id}`,
+      `${QUIZZES_API}/${req.params.id}`,
       req.body,
       authHeader(req)
     );
@@ -136,7 +139,7 @@ router.put('/:id/edit', requireLogin, async (req, res) => {
 router.delete('/:id', requireLogin, async (req, res) => {
   try {
     await axios.delete(
-      `${API}/${req.params.id}`,
+      `${QUIZZES_API}/${req.params.id}`,
       authHeader(req)
     );
         req.flash('success', 'Quiz deleted successfully!');
@@ -159,7 +162,7 @@ router.post('/:id/question', requireLogin, async (req, res) => {
     };
 
     await axios.post(
-      `${API}/${req.params.id}/question`,
+      `${QUESTIONS_API}`,
       body,
       authHeader(req)
     );
@@ -177,11 +180,11 @@ router.get('/:id/play', async (req, res) => {
   try {
 
     const quizRes = await axios.get(
-      `http://localhost:3443/quizzes/${req.params.id}`
+      `${QUIZZES_API}/${req.params.id}`
     );
 
     const questionRes = await axios.get(
-      `http://localhost:3443/questions/quiz/${req.params.id}`
+      `${QUESTIONS_API}/quiz/${req.params.id}`
     );
 
     res.render('quiz/play', {
@@ -203,7 +206,7 @@ router.get('/:id', async (req, res) => {
     const quizRes = await axios.get(`${API}/${req.params.id}`);
 
     const questionRes = await axios.get(
-      `http://localhost:3443/questions/quiz/${req.params.id}`
+      `${QUESTIONS_API}/quiz/${req.params.id}`
     );
 
     res.render('quiz/details', {
@@ -223,7 +226,7 @@ router.post('/:id/submit', async (req, res) => {
     const answers = req.body;
 
     const questionRes = await axios.get(
-      `http://localhost:3443/questions/quiz/${quizId}`
+      `${QUESTIONS_API}/quiz/${quizId}`
     );
 
     const questions = questionRes.data;

@@ -3,14 +3,16 @@ const axios = require('axios');
 const router = express.Router();
 
 const API = 'http://localhost:3443/questions';
+const API_URL = process.env.API_URL || 'https://be-sdn-9yq8.onrender.com';
+const QUESTIONS_API = `${API_URL}/questions`;
+const QUIZZES_API = `${API_URL}/quizzes`;
 
 // CREATE BY QUIZ — PHẢI ĐẶT TRƯỚC
 router.get('/create/:quizId', async (req, res) => {
   const { quizId } = req.params;
 
   // ⚠ API NÀY ĐANG SAI (xem lỗi #2)
-  const { data } = await axios.get(`http://localhost:3443/quizzes/${quizId}`);
-
+  const { data } = await axios.get(`${QUIZZES_API}/${quizId}`);
   res.render('questions/create', { quiz: data });
 });
 
@@ -27,18 +29,18 @@ router.get('/', async (req, res) => {
 
 // EDIT FORM
 router.get('/:id/edit', async (req, res) => {
-  const { data } = await axios.get(`${API}/${req.params.id}`);
+  const { data } = await axios.get(`${QUESTIONS_API}/${req.params.id}`);
   res.render('questions/edit', { question: data });
 });
 // DETAILS
 router.get('/:id', async (req, res) => {
-  const { data: question } = await axios.get(`${API}/${req.params.id}`);
+  const { data: question } = await axios.get(`${QUESTIONS_API}/${req.params.id}`);
   res.render('questions/details', { question });
 });
 
 // CREATE
 router.post('/', async (req, res) => {
-  await axios.post(API, req.body);
+  await axios.post(QUESTIONS_API, req.body);
   res.redirect('/questions');
 });
 
@@ -46,7 +48,7 @@ router.post('/', async (req, res) => {
 router.put('/:id', async (req, res) => {
   try {
     await axios.put(
-      `${API}/${req.params.id}`,
+      `${QUESTIONS_API}/${req.params.id}`,
       req.body,
       {
         headers: {

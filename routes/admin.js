@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const axios = require('axios');
 
-const API = 'http://localhost:3443/users';
+const API = process.env.API_URL + '/users';
 
 /* ==============================
    AUTH HEADER

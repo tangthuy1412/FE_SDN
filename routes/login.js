@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const axios = require('axios');
-
+const API_URL = process.env.API_URL || 'https://be-sdn-9yq8.onrender.com';
 // GET login
 router.get('/login', (req, res) => {
   res.render('auth/login', { error: null });
@@ -11,8 +11,8 @@ router.get('/login', (req, res) => {
 router.post('/login', async (req, res) => {
   try {
     const response = await axios.post(
-      'http://localhost:3443/users/login',
-      {
+        `${API_URL}/users/login`,
+        {
         username: req.body.username,
         password: req.body.password
       }
